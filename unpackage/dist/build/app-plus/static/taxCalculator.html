@@ -1,0 +1,696 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=8">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-control" content="no-cache">
+    <meta http-equiv="Cache" content="no-cache">
+    <title>税收测算计算器</title>
+    <meta http-equiv="Content-type" name="viewport"
+          content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+    <link rel="stylesheet" href="mui.min.css"/>
+    <link rel="stylesheet" href="layui/css/layui.css"/>
+    <style>
+        .mui-table-view-cell i {
+            margin-right: 10px;
+        }
+
+        .layui-tab {
+            padding: 0 10px;
+            background-color: #fff;
+        }
+
+        .layui-tab-title li {
+            width: 33%;
+            padding: 0;
+        }
+
+        .layui-tab-title .layui-unselect.layui-tab-bar {
+            display: none;
+        }
+
+        .layui-form .layui-form-label {
+        	width: 120px;
+		    float: none;
+		    text-align: left;
+		    padding: 0;
+		    color: #999;
+        }
+        .layui-input-block {    
+        	margin-left: 0;
+        }
+
+        .layui-input-block > .layui-input {
+            position: absolute;
+            background: transparent;
+            z-index: 9;
+        }
+
+        .layui-input-block font {
+            position: absolute;
+            top: 0;
+            right: 6px;
+            z-index: 1;
+            line-height: 38px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .layui-tab-item h2 {
+            font-size: 14px;
+            font-weight: bold;
+            color: #007AFF;
+            margin-bottom: 10px;
+            text-align: left;
+            clear: both;
+        }
+ .jgsc{
+ 	display: inline-block;
+ }
+        .jgsc li {
+            position: relative;
+            padding: 0 10px;
+            border-bottom: 1px solid #ebebeb;
+            line-height: 36px;
+            height: 36px;
+            color: #999;
+            width: 50%;
+		    font-size: 12px;
+		    float: left;
+        }
+
+        .jgsc li span {
+            position: absolute;
+            top: 0;
+            right: 10px;
+            color: #333;
+        }
+		.layui-tips{
+			color: #999;
+			font-size: 12px;
+			margin-top: 10px;
+		}
+		.hide-form{
+			display: none;
+			width: 100%;
+			line-height: 22px;
+			text-align: center;	
+			color: #999;
+			margin-bottom: 10px;
+		}
+    </style>
+    </head>
+    <body>
+		
+		    <div class="mui-content">
+		        <div class="layui-tab layui-tab-brief" lay-filter="docDemoTabBrief">
+		            <ul class="layui-tab-title">
+		                <li class="layui-this">土增测算计算器</li>
+		                <li>花炮外销计算器</li>
+		                <li>花炮内销计算器</li>
+		            </ul>
+		            <div class="layui-tab-content">
+		                <div class="layui-tab-item layui-show" title="土增测算计算器">
+		                    <form class="layui-form" action="" lay-filter= "tzcsjsq">
+		                    	<div class="layui-form-item">
+		                            <label class="layui-form-label">纳税人类型</label>
+		                            <div class="layui-input-block">
+									      <input type="radio" name="nsrlx" value="0" title="小规模纳税人" checked  lay-filter="nsrlx">
+									      <input type="radio" name="nsrlx" value="1" title="一般纳税人"  lay-filter="nsrlx">
+		                            </div>
+		                        </div>
+		                        <div class="layui-form-item">
+		                            <label class="layui-form-label">交易资产类型</label>
+		                            <div class="layui-input-block">
+									      <input type="radio" name="jyzclx" value="0" title="纯土地" checked  lay-filter="jyzclx">
+									      <input type="radio" name="jyzclx" value="1" title="房地一体"  lay-filter="jyzclx">
+		                            </div>
+		                        </div>
+		                        <div class="layui-form-item">
+		                            <label class="layui-form-label">增值税税率</label>
+		                            <div class="layui-input-block">
+		                                <select class="layui-select" name="zzssl" lay-verify="required">
+		                                    <option value=""></option>
+		                                    <option value="0">0%</option>
+		                                    <option value="0.03" selected>3%</option>
+		                                    <option value="0.05">5%</option>
+		                                    <option value="0.09">9%</option>
+		                                </select>
+		                            </div>
+		                        </div>
+		                        <div id="ctd">
+		                         		<h2>纯土地</h2>
+				                        <div class="layui-row layui-col-space10">
+				                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+						                        <div class="layui-form-item">
+						                            <label class="layui-form-label">面积 </label>
+						                            <div class="layui-input-block">
+						                                <input type="text" name="mj" placeholder="请输入面积"
+						                                       autocomplete="off" class="layui-input mj">
+						                                <font>㎡</font>
+						                            </div>
+						                        </div>
+										    </div>
+				                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+						                        <div class="layui-form-item">
+						                            <label class="layui-form-label">面积亩数</label>
+						                            <div class="layui-input-block">
+						                                <input type="text" name="mjms" placeholder="请输入面积"
+						                                       autocomplete="off" class="layui-input mjms">
+						                                <font>亩</font>
+						                            </div>
+						                        </div>
+										    </div>
+				                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+				                        		<div class="layui-form-item">
+						                            <label class="layui-form-label">成本单价</label>
+						                            <div class="layui-input-block">
+						                                <input type="text" name="cbdj" placeholder="请输入成本单价"
+						                                       autocomplete="off" class="layui-input cbdj">
+						                                <font>万元/亩</font>
+						                            </div>
+						                        </div>
+										    </div>
+				                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+							                        <div class="layui-form-item">
+							                            <label class="layui-form-label">帐面价值</label>
+							                            <div class="layui-input-block">
+							                                <input type="text" name="zmjz" placeholder="请输入帐面价值"
+							                                       autocomplete="off" class="layui-input zmjz">
+							                                <font>万元</font>
+							                            </div>
+							                        </div>
+										    </div>
+				                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+							                        <div class="layui-form-item">
+							                            <label class="layui-form-label">评估单价</label>
+							                            <div class="layui-input-block">
+							                                <input type="text" name="pgdj" placeholder="请输入评估单价"
+							                                       autocomplete="off" class="layui-input pgdj">
+							                                <font>万元/亩</font>
+							                            </div>
+							                        </div>
+										    </div>
+				                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+							                        <div class="layui-form-item">
+							                            <label class="layui-form-label">评估价值</label>
+							                            <div class="layui-input-block">
+							                                <input type="text" name="pgjz" placeholder="请输入评估价值" autocomplete="off"
+							                                       class="layui-input pgjz">
+							                                <font>万元</font>
+							                            </div>
+							                        </div>
+										    </div>
+				                        </div>
+		                        </div>
+		                        <div id="fcytd" style="display: none;">
+		                         <h2>房地产：</h2>
+		                        <div class="layui-row layui-col-space10">
+				                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+						                        <div class="layui-form-item">
+						                            <label class="layui-form-label">面积 </label>
+						                            <div class="layui-input-block">
+						                                <input type="text" name="mj" placeholder="请输入面积"
+						                                       autocomplete="off" class="layui-input mj">
+						                                <font>㎡</font>
+						                            </div>
+						                        </div>
+										    </div>
+				                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+						                        <div class="layui-form-item">
+						                            <label class="layui-form-label">面积亩数</label>
+						                            <div class="layui-input-block">
+						                                <input type="text" name="mjms" placeholder="请输入面积"
+						                                       autocomplete="off" class="layui-input mjms">
+						                                <font>亩</font>
+						                            </div>
+						                        </div>
+										    </div>
+		                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+		                        		<div class="layui-form-item">
+				                            <label class="layui-form-label">成本单价</label>
+				                            <div class="layui-input-block">
+				                                <input type="text" name="fdccbdj" placeholder="请输入成本单价"
+				                                       autocomplete="off" class="layui-input cbdj">
+				                                <font>万元/亩</font>
+				                            </div>
+				                        </div>
+								    </div>
+		                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+					                        <div class="layui-form-item">
+					                            <label class="layui-form-label">帐面价值</label>
+					                            <div class="layui-input-block">
+					                                <input type="text" name="fdczmjz" placeholder="请输入帐面价值"
+					                                       autocomplete="off" class="layui-input zmjz">
+					                                <font>万元</font>
+					                            </div>
+					                        </div>
+								    </div>
+		                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+					                        <div class="layui-form-item">
+					                            <label class="layui-form-label">评估单价</label>
+					                            <div class="layui-input-block">
+					                                <input type="text" name="fdcpgdj" placeholder="请输入评估单价"
+					                                       autocomplete="off" class="layui-input pgdj">
+					                                <font>万元/亩</font>
+					                            </div>
+					                        </div>
+								    </div>
+		                        	<div class="layui-col-xs6 layui-col-sm6 layui-col-md6">
+					                        <div class="layui-form-item">
+					                            <label class="layui-form-label">评估价值</label>
+					                            <div class="layui-input-block">
+					                                <input type="text" name="fdcpgjz" placeholder="请输入评估价值" autocomplete="off"
+					                                       class="layui-input pgjz">
+					                                <font>万元</font>
+					                            </div>
+					                        </div>
+								    </div>
+		                        </div>
+		                        </div>
+		                        <div class="layui-form-item">
+		                            <div class="layui-input-block">
+		                                <button class="layui-btn" lay-submit lay-filter="tzjsq">立即计算</button>
+		                                <button class="layui-btn layui-btn-primary" type="reset">重置</button>
+		                            </div>
+		                            <p class="layui-tips">账面价值=土地出让金+原取得时缴纳的契税、印花税</p>
+		                        </div>
+		                    </form>
+		                    <div class="hide-form">
+		                    	<i class="layui-icon layui-icon-up"></i>
+		                    	<p>点击展开，继续计算</p>
+		                    </div>
+		                    <h2>结果输出：（单位：万元）</h2>
+		                    <ul class="jgsc" id="tzjgsc"></ul>
+		                </div>
+		                <div class="layui-tab-item" title="花炮外销计算器">
+		                    <h2>用户输入：</h2>
+		                    <form class="layui-form" action="">
+		                        <div class="layui-form-item">
+		                            <label class="layui-form-label">销售额</label>
+		                            <div class="layui-input-block">
+		                                <input type="text" name="xse" required lay-verify="required|num" placeholder="请输入销售额"
+		                                       autocomplete="off" class="layui-input">
+		                                <font>元</font>
+		                            </div>
+		                        </div>
+		                        <div class="layui-form-item">
+		                            <div class="layui-input-block">
+		                                <button class="layui-btn" lay-submit lay-filter="hpwxjsq">立即计算</button>
+		                                <button class="layui-btn layui-btn-primary" type="reset">重置</button>
+		                            </div>
+		                        </div>
+		                    </form>
+		                    <div class="hide-form">
+		                    	<i class="layui-icon layui-icon-up"></i>
+		                    	<p>点击展开，继续计算</p>
+		                    </div>
+		                    <h2>结果输出：（单位：元）</h2>
+		                    <ul class="jgsc" id="hpwxjgsc"></ul>
+		                </div>
+		
+		                <div class="layui-tab-item" title="花炮内销计算器">
+		                    <h2>用户输入：</h2>
+		                    <form class="layui-form" action="">
+		                        <div class="layui-form-item">
+		                            <label class="layui-form-label">生产模式</label>
+		                            <div class="layui-input-block">
+		                                <input type="radio" name="scms" checked value="0" title="纯生产企业模式" required
+		                                       lay-verify="required">
+		                                <input type="radio" name="scms" value="1" title="生产企业+批发公司" required lay-verify="required">
+		                            </div>
+		                        </div>
+		                        <div class="layui-form-item">
+		                            <label class="layui-form-label">车次</label>
+		                            <div class="layui-input-block">
+		                                <input type="text" name="cc" required lay-verify="required|num" placeholder="请输入车次"
+		                                       autocomplete="off" class="layui-input">
+		                                <font>辆</font>
+		                            </div>
+		                        </div>
+		                        <div class="layui-form-item">
+		                            <div class="layui-input-block">
+		                                <button class="layui-btn" lay-submit lay-filter="hpnxjsq">立即计算</button>
+		                                <button class="layui-btn layui-btn-primary" type="reset">重置</button>
+		                            </div>
+		                        </div>
+		                    </form>
+		                    <div class="hide-form">
+		                    	<i class="layui-icon layui-icon-up"></i>
+		                    	<p>点击展开，继续计算</p>
+		                    </div>
+		                    <h2>结果输出：（单位：元）</h2>
+		                    <ul class="jgsc" id="hpnxjgsc"></ul>
+		                </div>
+		            </div>
+		        </div>
+		    </div>
+	</body>
+    <script type="text/javascript" src="layui/layui.js"></script>
+    <script type="text/javascript" src="js/zepto.min.js"></script>
+    <script type="text/javascript" src="js/mui.min.js"></script>
+    <script type="text/javascript" src="js/basics.js"></script>
+    <script type="text/javascript" src="js/indexData.js"></script>
+    <script type="text/javascript" src="calc.js" ></script>
+    <script type="text/javascript" src="calcTax.js" ></script>
+    <script>
+	   layui.use(["form","layer","element"],function () {
+		   var form = layui.form, layer = layui.layer,element=layui.element,$=layui.$;
+		   
+			var nsrlx = 0, jyzclx = 0;
+		   form.render();
+		   form.verify({
+			   num: function(value, item){
+				   if(!value > '' || isNaN(value)){
+					   return '请输入有效数值';
+				   }
+				   if(value <= 0){
+					   return '请输入大于0数值';
+				   }
+			   }
+		   });
+		   $("*[type=reset]").click(function(){
+					$("#ctd").show();
+					$("#fcytd").hide();
+					$("#ctd").find("input").attr("lay-verify","required|num");
+					$("#fcytd").find("input").removeAttr("lay-verify");
+					nsrlx = 0;
+					jyzclx = 0;
+						$("#tzjgsc").html("");
+						$("#hpwxjgsc").html("");
+						$("#hpnxjgsc").html("");
+						$(".mjms").text(0+"亩")
+		   })
+		   form.on('submit(tzjsq)', function (data) {
+			   getscjg(data.field, "tzjgsc");
+			   return false;
+		   });
+		   form.on('submit(hpwxjsq)', function (data) {
+			   getscjg(data.field, "hpwxjgsc");
+			   return false;
+		   });
+		   form.on('submit(hpnxjsq)', function (data) {
+			   getscjg(data.field, "hpnxjgsc");
+			   return false;
+		   });
+		   $("body").on("input propertychange",".cbdj",function(){
+			var fjd = $(this).parent().parent().parent().parent();
+			var fmj = fjd.find(".mj").val();
+			var fmjM = calcFn.divide((fmj*1),666.7).toFixed(2);
+			var $val = $(this).val() * 1;
+			var fval =calcFn.mul($val,fmjM) || 0
+			fjd.find(".zmjz").val(fval.toFixed(4)*1)
+		   })
+		   $("body").on("input propertychange",".zmjz",function(){
+			var fjd = $(this).parent().parent().parent().parent();
+			var fmj = fjd.find(".mj").val();
+			var fmjM = calcFn.divide((fmj*1),666.7).toFixed(2);
+			var $val = $(this).val() * 1;
+			var fval = calcFn.divide($val,fmjM) || 0
+			fjd.find(".cbdj").val(fval.toFixed(4)*1)
+		   })
+		   $("body").on("input propertychange",".pgdj",function(){
+			var fjd = $(this).parent().parent().parent().parent();
+			var fmj = fjd.find(".mj").val();
+			var fmjM = calcFn.divide((fmj*1),666.7).toFixed(2);
+			var $val = $(this).val() * 1;
+			var fval =calcFn.mul($val,fmjM) || 0
+			fjd.find(".pgjz").val(fval.toFixed(4)*1)
+		   })
+		   $("body").on("input propertychange",".pgjz",function(){
+			var fjd = $(this).parent().parent().parent().parent();
+			var fmj = fjd.find(".mj").val();
+			var fmjM = calcFn.divide((fmj*1),666.7).toFixed(2);
+			var $val = $(this).val() * 1;
+			var fval = calcFn.divide($val,fmjM) || 0
+			fjd.find(".pgdj").val(fval.toFixed(4)*1)
+		   })
+		   $("body").on("input propertychange",".mj",function(){
+				var fjd = $(this).parent().parent().parent().parent();
+				var $val = $(this).val();
+				if($val){
+					var m = calcFn.divide(($val*1),666.7);
+					fjd.find(".mjms").val((m.toFixed(2) * 1))
+				}else{
+					fjd.find(".mjms").val(0)
+				}
+		   })
+		   $("body").on("input propertychange",".mjms",function(){
+				var fjd = $(this).parent().parent().parent().parent();
+				var $val = $(this).val();
+				if($val){
+					var m = calcFn.mul(($val*1),666.7);
+					fjd.find(".mj").val((m.toFixed(2) * 1))
+				}else{
+					fjd.find(".mj").val(0)
+				}
+		   })
+		   form.on('radio(nsrlx)', function(data){
+			 nsrlx = data.value
+				if(nsrlx == 0 && jyzclx == 0){
+					form.val("tzcsjsq", {
+						zzssl:0.03
+					})
+				}
+				if(nsrlx == 0 && jyzclx == 1){
+					form.val("tzcsjsq", {
+						zzssl:0.05
+					})
+				}
+				if(nsrlx == 1){
+					form.val("tzcsjsq", {
+						zzssl:0.09
+					})
+				}
+				if(nsrlx == 0 && jyzclx == 1){
+					$("#ctd").show()
+					$("#fcytd").show()
+					$("#ctd").find("input").attr("lay-verify","required|num")
+					$("#fcytd").find("input").attr("lay-verify","required|num")
+				}
+				if(nsrlx == 0 && jyzclx == 0){
+					$("#ctd").show()
+					$("#fcytd").hide()
+					$("#ctd").find("input").attr("lay-verify","required|num")
+					$("#fcytd").find("input").removeAttr("lay-verify")
+				}
+				if(nsrlx == 1 && jyzclx == 0){
+					$("#ctd").show()
+					$("#fcytd").hide()
+					$("#ctd").find("input").attr("lay-verify","required|num")
+					$("#fcytd").find("input").removeAttr("lay-verify")
+				}
+				if(nsrlx == 1 && jyzclx == 1){
+					$("#ctd").show()
+					$("#fcytd").show()
+					$("#ctd").find("input").attr("lay-verify","required|num")
+					$("#fcytd").find("input").attr("lay-verify","required|num")
+				}
+				$("#ctd").find("input").each(function(){
+					$(this).val("")
+				})
+				$("#fcytd").find("input").each(function(){
+					$(this).val("")
+				})
+				$(".mjms").text(0+"亩")
+				$("#ctd").find("input[name=dfss]").removeAttr("lay-verify")
+				$("#fcytd").find("input[name=dfss]").removeAttr("lay-verify")
+		});
+		   form.on('radio(jyzclx)', function(data){
+			jyzclx = data.value;
+				if(nsrlx == 0 && jyzclx == 0){
+					form.val("tzcsjsq", {
+						zzssl:0.03
+					})
+				}
+				if(nsrlx == 0 && jyzclx == 1){
+					form.val("tzcsjsq", {
+						zzssl:0.05
+					})
+				}
+				if(nsrlx == 0 && jyzclx == 1){
+					$("#ctd").show()
+					$("#fcytd").show()
+					$("#ctd").find("input").attr("lay-verify","required|num")
+					$("#fcytd").find("input").attr("lay-verify","required|num")
+				}
+				if(nsrlx == 0 && jyzclx == 0){
+					$("#ctd").show()
+					$("#fcytd").hide()
+					$("#ctd").find("input").attr("lay-verify","required|num")
+					$("#fcytd").find("input").removeAttr("lay-verify")
+				}
+				if(nsrlx == 1 && jyzclx == 0){
+					$("#ctd").show()
+					$("#fcytd").hide()
+					$("#ctd").find("input").attr("lay-verify","required|num")
+					$("#fcytd").find("input").removeAttr("lay-verify")
+				}
+				if(nsrlx == 1 && jyzclx == 1){
+					$("#ctd").show()
+					$("#fcytd").show()
+					$("#ctd").find("input").attr("lay-verify","required|num")
+					$("#fcytd").find("input").attr("lay-verify","required|num")
+				}
+				$("#ctd").find("input").each(function(){
+					$(this).val("")
+				})
+				$("#fcytd").find("input").each(function(){
+					$(this).val("")
+				})
+				$(".mjms").text(0+"亩")
+				$("#ctd").find("input[name=dfss]").removeAttr("lay-verify")
+				$("#fcytd").find("input[name=dfss]").removeAttr("lay-verify")
+		});
+
+		   //立即计算
+		   function getscjg(param_json, div_id) {
+			   //data_json : {增值税: "200万"，印花税: "2万元"}
+			   data_json = {};
+			   if (div_id == "tzjgsc") {
+				   var zzssl = param_json.zzssl * 1;
+				   var zmjz = param_json.zmjz * 1;
+				   var mj = param_json.mj * 1;
+				   var pgjz = param_json.pgjz;
+				   var fdcpgjz = param_json.fdcpgjz;
+				   if( jyzclx == 1){
+					data_json.纯土地评估单价 =(param_json.pgdj||0) * 1 + " 万元/亩";
+					data_json.房地产评估单价 = (param_json.fdcpgdj||0) * 1 + " 万元/亩";
+					data_json.纯土地评估价值 =(param_json.pgjz||0) * 1  + " 万元";
+					data_json.房地产评估价值 = (param_json.fdcpgjz||0) * 1 + " 万元";
+					data_json.纯土地账面价值 = (param_json.zmjz||0) * 1 + " 万元";
+					data_json.房地产账面价值 = (param_json.fdczmjz||0) * 1 + " 万元";
+					data_json.纯土地可扣除项 = tdzzs_calculate_kkcx(zmjz, pgjz * 1, zzssl);
+					data_json.房地产可扣除项 = tdzzs_calculate_kkcx(zmjz, fdcpgjz * 1, zzssl);
+					data_json.纯土地增值额 = tdzzs_calculate_zze(zmjz, pgjz * 1, zzssl);
+					data_json.房地产增值额 = tdzzs_calculate_zze(zmjz, fdcpgjz * 1, zzssl);
+					data_json.纯土地土地增值税 = tdzzs_calculate_tdzzs(zmjz, pgjz * 1, zzssl);
+					data_json.房地产土地增值税 = tdzzs_calculate_tdzzs(zmjz, fdcpgjz * 1, zzssl);
+					data_json.纯土地增值税 = tdzzs_calculate_zzs(pgjz * 1, zzssl);
+					data_json.房地产增值税 = tdzzs_calculate_zzs(fdcpgjz * 1, zzssl);
+					data_json.纯土地印花税 = tdzzs_calculate_yhs(pgjz * 1);
+					data_json.房地产印花税 = tdzzs_calculate_yhs(fdcpgjz * 1);
+					data_json.纯土地城建税 = tdzzs_calculate_cjs(pgjz * 1, zzssl);
+					data_json.房地产城建税 = tdzzs_calculate_cjs(fdcpgjz * 1, zzssl);
+					data_json.纯土地教育费及附加 = tdzzs_calculate_jyffj(pgjz * 1, zzssl);
+					data_json.房地产教育费及附加 = tdzzs_calculate_jyffj(fdcpgjz * 1, zzssl);
+					data_json.纯土地买方印花税 = tdzzs_calculate_mfyhs(pgjz * 1, zzssl);
+					data_json.房地产买方印花税 = tdzzs_calculate_mfyhs(fdcpgjz * 1, zzssl);
+					data_json.纯土地买方契税 = tdzzs_calculate_mfqs(pgjz * 1, zzssl);
+					data_json.房地产买方契税 = tdzzs_calculate_mfqs(fdcpgjz * 1, zzssl);
+					data_json.纯土地上划成本 = tdzzs_calculate_shcb(pgjz * 1, zzssl);
+					data_json.房地产上划成本 = tdzzs_calculate_shcb(fdcpgjz * 1, zzssl);
+					
+					data_json.税收合计 = tdzzs_calculate_sshj(zmjz, pgjz * 1, zzssl) + tdzzs_calculate_sshj(zmjz, fdcpgjz * 1, zzssl);
+					data_json.地方税收 = tdzzs_calculate_dfss(zmjz, pgjz * 1, zzssl) + tdzzs_calculate_dfss(zmjz, fdcpgjz * 1, zzssl);
+				   }else{
+					data_json.纯土地评估单价 =(param_json.pgdj||0) * 1 + " 万元/亩";
+					data_json.纯土地评估价值 =(param_json.pgjz||0) * 1  + " 万元";
+					data_json.纯土地账面价值 = (param_json.zmjz||0) * 1 + " 万元";
+					data_json.房地产可扣除项 = tdzzs_calculate_kkcx(zmjz, pgjz * 1, zzssl);
+					data_json.房地产增值额 = tdzzs_calculate_zze(zmjz, pgjz * 1, zzssl);
+					data_json.房地产土地增值税 = tdzzs_calculate_tdzzs(zmjz, pgjz * 1, zzssl);
+					data_json.房地产增值税 = tdzzs_calculate_zzs(pgjz * 1, zzssl);
+					data_json.房地产印花税 = tdzzs_calculate_yhs(pgjz * 1);
+					data_json.房地产城建税 = tdzzs_calculate_cjs(pgjz * 1, zzssl);
+					data_json.房地产教育费及附加 = tdzzs_calculate_jyffj(pgjz * 1, zzssl);
+					data_json.房地产买方印花税 = tdzzs_calculate_mfyhs(pgjz * 1, zzssl);
+					data_json.房地产买方契税 = tdzzs_calculate_mfqs(pgjz * 1, zzssl);
+					data_json.房地产上划成本 = tdzzs_calculate_shcb(pgjz * 1, zzssl);
+					data_json.税收合计 = tdzzs_calculate_sshj(zmjz, pgjz * 1, zzssl);
+					data_json.地方税收 = tdzzs_calculate_dfss(zmjz, pgjz * 1, zzssl);
+					
+				   }
+			   }
+			   if (div_id == "hpwxjgsc") {
+				   var xse = param_json.xse * 1;
+				   data_json.增值税 = hpwx_calculate_zzs(xse);
+				   data_json.消费税 = hpwx_calculate_xfs(xse);
+				   data_json.城建税 = hpwx_calculate_cjs(xse);
+				   data_json.教育费附加 = hpwx_calculate_jyffj(xse);
+				   data_json.地方教育费附加 = hpwx_calculate_dfjyffj(xse);
+				   data_json.印花税 = hpwx_calculate_yhs(xse);
+				   data_json.企业所得税 = hpwx_calculate_qysds(xse);
+			   }
+			   if (div_id == "hpnxjgsc") {
+				   var scms = param_json.scms;
+				   var cc = param_json.cc * 1;
+				   var function_suffix = "csc";
+				   if(scms == 1){
+						data_json.生产企业增值税 = hpnx_calculate_zzs_qy(cc);
+						data_json.批发公司增值税 = hpnx_calculate_zzs_pfgs(cc);
+				   data_json.生产企业城建税 = hpnx_calculate_cjs_qy(cc);
+				   data_json.批发公司城建税 = hpnx_calculate_cjs_pfgs(cc);
+				   data_json.生产企业教育费附加 = hpnx_calculate_jyffj_qy(cc);
+				   data_json.批发公司教育费附加 = hpnx_calculate_jyffj_pfgs(cc);
+				   data_json.生产企业地方教育费附加 = hpnx_calculate_dfjyffj_qy(cc);
+				   data_json.批发公司地方教育费附加 = hpnx_calculate_dfjyffj_pfgs(cc);
+					data_json.生产企业印花税 = hpnx_calculate_yhs_qy(cc);
+					data_json.批发公司印花税 = hpnx_calculate_yhs_pfgs(cc);
+					data_json.生产企业企业所得税 = hpnx_calculate_qysds_qy(cc);
+					data_json.批发公司企业所得税 = hpnx_calculate_qysds_pfgs(cc);
+					   data_json.生产企业消费税 = hpnx_calculate_xfs_qy(cc);
+					data_json.占位 = "";
+					   data_json.生产企业环保税 = hpnx_calculate_hbs_qy(cc);
+					data_json.占位1 = "";
+						data_json.地方收入 = hpnx_calculate_dfsr_qy(cc) + hpnx_calculate_dfsr_pfgs(cc);
+					data_json.地方财力 = hpnx_calculate_dfcl_qy(cc) + hpnx_calculate_dfcl_pfgs(cc);
+				   }else{
+						eval("data_json.增值税 = hpnx_calculate_zzs_" + function_suffix + "(cc);");
+					eval("data_json.城建税 = hpnx_calculate_cjs_" + function_suffix + "(cc);");
+					eval("data_json.教育费附加 = hpnx_calculate_jyffj_" + function_suffix + "(cc);");
+					eval("data_json.地方教育费附加 = hpnx_calculate_dfjyffj_" + function_suffix + "(cc);");
+					eval("data_json.印花税 = hpnx_calculate_yhs_" + function_suffix + "(cc);");
+					eval("data_json.企业所得税 = hpnx_calculate_qysds_" + function_suffix + "(cc);");
+					   eval("data_json.消费税 = hpnx_calculate_xfs_" + function_suffix + "(cc);");
+					   eval("data_json.环保税 = hpnx_calculate_hbs_" + function_suffix + "(cc);");
+						eval("data_json.地方收入 = hpnx_calculate_dfsr_" + function_suffix + "(cc);");
+					eval("data_json.地方财力 = hpnx_calculate_dfcl_" + function_suffix + "(cc);");
+				   }
+			   }
+			   setscjg(data_json, div_id);
+		   }
+		$("body").on("click",".hide-form",function(){
+			$(this).hide();
+			$(this).parent().find(".layui-form").show();
+		})
+		   /*
+			* 结果输出
+			* d  数据
+			* e  输出元素id
+			*/
+		   function setscjg(d, e) {
+			var falg = false;
+			   var li = '';
+			   if(d["纯土地评估单价"] &&d["房地产评估单价"]){
+				falg = true;
+				 li += '<li style="text-align: center;color:#333;font-weight:bold;">纯土地</li><li style="text-align: center;color:#333;font-weight:bold;">房地产</li>'
+			   }
+			   if(d["生产企业增值税"] &&d["批发公司增值税"]){
+				falg = true;
+				 li += '<li style="text-align: center;color:#333;font-weight:bold;">生产企业</li><li style="text-align: center;color:#333;font-weight:bold;">批发公司</li>'
+			   }
+			   for (var i in d) {
+				var reg1 = new RegExp("房地产|纯土地|生产企业|批发公司|占位1|占位","g"); 
+				var a1 = i.replace(reg1,""); 
+				if(falg){
+					if(a1 == "地方收入"|| a1 == "地方财力" || a1 == "地方税收"|| a1 == "税收合计"){
+						 li += '<li style="background:#dff1ff;">' + a1 + '<span>' + d[i] + '</span></li>'
+					}else{
+						 li += '<li>' + a1 + '<span>' + d[i] + '</span></li>'
+					}
+				}else{
+					 li += '<li>' + a1 + '<span>' + d[i] + '</span></li>'
+				}
+				  
+			   }
+			   $("#" + e).html(li);
+			   $("#" + e).parent().find(".layui-form").hide()
+			   $("#" + e).parent().find(".hide-form").show()
+		   }
+	   })
+   </script>
+</html>
