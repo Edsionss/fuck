@@ -1,0 +1,30 @@
+{
+    "pages" : [{
+        	"path" : "pages/login/login",
+        	"style" : 
+        	{
+        		"navigationBarTitleText" : ""
+        	}
+        },{
+            "path" : "pages/temp/index",
+            "style" : {
+				"navigationBarTitleText": "成品油系统",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+			}
+        },
+        {
+        	"path" : "pages/index/index",
+        	"style" : 
+        	{
+        		"navigationBarTitleText" : ""
+        	}
+        }],
+    "topWindow" : {
+        "style" : {
+            "height" : "44px"
+        }
+    },
+    "globalStyle" : {},
+    "uniIdRouter" : {}
+}
