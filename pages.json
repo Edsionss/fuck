@@ -1,0 +1,93 @@
+{
+    "pages" : [
+        //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path" : "pages/empower/empower",
+			"style" : 
+			{
+				"navigationBarTitleText" : "授权页",
+				"enablePullDownRefresh" : false
+			}
+		},
+        {
+            "path" : "pages/start/startupPage",
+            "style" : {
+				"navigationBarTitleText": "登录VPN",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+				
+			}
+        },
+        {
+            "path" : "pages/login/login",
+            "style" : {
+				"navigationBarTitleText": "用户登录",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+				
+			}
+        },{
+            "path" : "pages/index/index",
+            "style" : {
+				"navigationBarTitleText": "产业信息综合管理服务平台",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black",
+				"app-plus": {
+					"titleNView": {
+						"padding-right": "6px",
+						"buttons": [ //原生标题栏按钮配置,
+							{
+								"text":"退出登录",
+								"fontSize":"14px",
+								"color": "#666",
+								"width":"auto"
+							}
+						]
+					}
+				}
+			}
+        },{
+            "path" : "pages/list/index",
+            "style" : {
+				"navigationBarTitleText": "产业信息综合管理服务平台",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+			}
+        },{
+            "path" : "pages/temp/index",
+            "style" : {
+				"navigationBarTitleText": "产业信息综合管理服务平台",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+				/* "app-plus": {
+					"titleNView": {
+						"buttons": [
+							{
+								"type":"none",
+								"fontSrc":"/static/iconfont.ttf",
+								"text":"\ue7aa",
+								"fontSize": "23",
+								"float": "right"
+							}
+						]
+					}
+				} */
+			}
+        },{
+            "path" : "pages/index/calculator",
+            "style" : {
+				"navigationBarTitleText": "税收计算器",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+            }
+        }
+        
+    ],
+    "topWindow" : {
+        "style" : {
+            "height" : "44px"
+        }
+    },
+    "globalStyle" : {"pageOrientation": "auto"},
+    "uniIdRouter" : {}
+}
