@@ -1,0 +1,57 @@
+{
+    "pages" : [
+        //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages	
+		{
+			"path" : "pages/empower/empower",
+			"style" : 
+			{
+				"navigationBarTitleText" : "授权页",
+				"enablePullDownRefresh" : false
+			}
+		},
+       {
+            "path" : "pages/start/startupPage",
+            "style" : {
+				"navigationBarTitleText": "授权页",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+			}
+        },{
+            "path" : "pages/login/login",
+            "style" : {
+				"navigationBarTitleText": "用户登录",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+			}
+        },{
+            "path" : "pages/list/index",
+            "style" : {
+				"enablePullDownRefresh":true,
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+        }, {
+            "path" : "pages/temp/index",
+            "style" : {
+				"enablePullDownRefresh":true,
+				"navigationStyle": "custom"
+        	}
+        },{
+            "path" : "pages/index/calculator",
+            "style" : {
+				"navigationBarTitleText": "税收计算器",
+				"navigationBarBackgroundColor":"#ffffff",
+				"navigationBarTextStyle":"black"
+            }
+        }
+    ],
+    "topWindow" : {
+        "style" : {
+            "height" : "44px"
+        }
+    },
+    "globalStyle" : {"pageOrientation": "auto"},
+    "uniIdRouter" : {}
+}
